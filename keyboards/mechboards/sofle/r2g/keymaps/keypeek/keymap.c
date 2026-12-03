@@ -63,8 +63,8 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 #include "keypeek_layer_notify.h"
 
 // Vial passes commands it doesn't recognise here. Let KeyPeek consume its
-// subscribe/keepalive packets; anything else is reported as unhandled, as the
-// fork's default weak handler does.
+// subscribe/keepalive packets; anything else is reported as unhandled, as
+// vial-qmk's default weak handler does.
 void raw_hid_receive_kb(uint8_t *data, uint8_t length) {
     if (!keypeek_handle_command(data, length)) {
         data[0] = id_unhandled;

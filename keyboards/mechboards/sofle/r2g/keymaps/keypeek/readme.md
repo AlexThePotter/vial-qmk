@@ -9,8 +9,9 @@ Changes from `keymaps/vial`:
 - `keymap.json` enables the `srwi/keypeek_layer_notify` community module
   (`modules/srwi` submodule).
 - `rules.mk` sets `RAW_ENABLE = yes`.
-- `config.h` defines `KEYPEEK_DISABLE_RAW_HID_HANDLER`: this vial-qmk fork has
-  no `raw_hid_receive_user`, so the module's own Vial handler can't chain.
+- `config.h` defines `KEYPEEK_DISABLE_RAW_HID_HANDLER`: the module's own Vial
+  handler chains to `raw_hid_receive_user`, which vial-qmk (upstream included)
+  doesn't provide, so it won't build.
 - `keymap.c` defines `raw_hid_receive_kb` to pass KeyPeek's commands to the
   module and mark anything else unhandled.
 

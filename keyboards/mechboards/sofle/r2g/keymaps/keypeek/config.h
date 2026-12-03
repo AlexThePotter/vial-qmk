@@ -7,6 +7,6 @@
 #define VIAL_UNLOCK_COMBO_ROWS {0, 0}
 #define VIAL_UNLOCK_COMBO_COLS {0, 1}
 
-/* Mechboards' vial-qmk fork predates raw_hid_receive_user, so the keypeek
- * module's own Vial handler can't chain. keymap.c routes commands instead. */
+/* The keypeek module's own Vial handler chains to raw_hid_receive_user, which
+ * vial-qmk doesn't provide, so it won't build. keymap.c routes commands instead. */
 #define KEYPEEK_DISABLE_RAW_HID_HANDLER
